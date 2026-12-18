@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="紅CC的個人履歷與作品集。">
+  <title>紅CC｜個人履歷與作品集</title>
+
+  <style>
+    :root {
+      --primary: #a8324a;
+      --primary-light: #f9e9ed;
+      --background: #f7f5f2;
+      --surface: #ffffff;
+      --text: #292929;
+      --muted: #777777;
+      --border: #e9e4e1;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(40, 30, 30, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 4px;
+      border-radius: 5px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      max-width: 1050px;
+      margin: auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 42px auto;
+      padding: 0 24px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 42px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+
+    .avatar {
+      width: 116px;
+      height: 116px;
+      min-width: 116px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 42px;
+      font-weight: 800;
+      border: 4px solid #f4d8df;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 12px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 34px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .hero-description {
+      margin-top: 12px;
+      font-size: 15px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.5fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 90px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 22px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .skill-group {
+      margin-bottom: 20px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-group h3 {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill {
+      background: #f3f1ef;
+      color: #555;
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 13px;
+    }
+
+    .about-text {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .project {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .project:last-child {
+      margin-bottom: 0;
+    }
+
+    .project:hover {
+      border-color: #d7a1ad;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .project h3 {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .project-number {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .project-description {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 8px 0 12px;
+    }
+
+    .detail {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 12px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .detail.show {
+      display: block;
+    }
+
+    .detail p {
+      margin-bottom: 6px;
+    }
+
+    .toggle-button {
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      background: white;
+      padding: 6px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .toggle-button:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .notice {
+      background: #fff8e9;
+      border-left: 3px solid #d9a441;
+      padding: 10px 12px;
+      border-radius: 5px;
+      color: #80652e;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .nav-inner {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .nav-links {
+        gap: 18px;
+        font-size: 13px;
+      }
+
+      .container {
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 22px;
+        gap: 18px;
+      }
+
+      .avatar {
+        width: 96px;
+        height: 96px;
+        min-width: 96px;
+        font-size: 34px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .project-top {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <nav class="nav-inner" aria-label="頁面主要導覽">
+      <a href="#home" class="logo">紅CC.</a>
+      <ul class="nav-links">
+        <li><a href="#about">關於我</a></li>
+        <li><a href="#skills">專業技能</a></li>
+        <li><a href="#projects">作品集</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" id="home">
+    <section class="hero" id="about" aria-labelledby="profile-name">
+      <div class="avatar" aria-hidden="true">CC</div>
+      <div class="hero-content">
+        <span class="tag">PERSONAL PORTFOLIO</span>
+        <h1 id="profile-name">紅CC</h1>
+        <p class="subtitle">藥學系大四學生｜網頁設計初學者</p>
+        <p class="hero-description">
+          目前就讀藥學系大四，正在學習如何運用網頁技術呈現資料。
+          希望結合藥學專業與數位工具，讓資訊更清楚、易讀且容易理解。
+        </p>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="column">
+        <section class="card" aria-labelledby="skills">
+          <h2 class="section-title" id="skills">專業技能</h2>
+
+          <div class="skill-group">
+            <h3>網頁設計</h3>
+            <div class="skill-list">
+              <span class="skill">HTML 基礎</span>
+              <span class="skill">CSS 基礎</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>數位工具與證照</h3>
+            <div class="skill-list">
+              <span class="skill">TQC 證照</span>
+              <span class="skill">簡報設計</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>藥學專業</h3>
+            <div class="skill-list">
+              <span class="skill">藥師技能</span>
+              <span class="skill">用藥知識</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="about-me">
+          <h2 class="section-title" id="about-me">關於我</h2>
+          <p class="about-text">
+            我是一名藥學系大四學生，除了學習藥學相關知識，
+            也開始接觸網頁設計與資料呈現。
+          </p>
+          <br>
+          <p class="about-text">
+            希望透過持續學習，培養跨領域能力，
+            將專業知識轉化為容易理解的數位內容。
+          </p>
+        </section>
+      </aside>
+
+      <section class="column" id="projects" aria-labelledby="projects-heading">
+        <div class="card">
+          <h2 class="section-title" id="projects-heading">作品集</h2>
+
+          <article class="project">
+            <div class="project-top">
+              <h3>用藥輔導諮詢</h3>
+              <span class="project-number">PROJECT 01</span>
+            </div>
+            <p class="project-description">
+              運用藥學專業知識，協助理解藥物使用方式與相關注意事項。
+            </p>
+            <button
+              class="toggle-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="detail-1"
+              data-target="detail-1">
+              展開作品細節
+            </button>
+            <div class="detail" id="detail-1">
+              <p><strong>作品主題：</strong>用藥輔導與藥事諮詢。</p>
+              <p><strong>相關能力：</strong>藥物知識、用藥資訊整理、溝通與衛教。</p>
+              <p><strong>作品目標：</strong>讓民眾更了解正確用藥方式，提升用藥安全意識。</p>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <h3>合格藥師執照</h3>
+              <span class="project-number">PROJECT 02</span>
+            </div>
+            <p class="project-description">藥師資格相關展示項目。</p>
+            <button
+              class="toggle-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="detail-2"
+              data-target="detail-2">
+              展開作品細節
+            </button>
+            <div class="detail" id="detail-2">
+              <p><strong>展示項目：</strong>合格藥師執照。</p>
+              <p><strong>內容說明：</strong>此項目為虛構作品，僅供個人網頁版面展示與練習使用。</p>
+              <div class="notice">
+                ⚠️ 虛構示範資料，並非真實藥師證書或執業資格證明。
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 紅CC｜Personal Portfolio</p>
+    <p>以 HTML、CSS 與原生 JavaScript 製作</p>
+  </footer>
+
+  <script>
+    // 作品細節展開／收合功能
+    const toggleButtons = document.querySelectorAll(".toggle-button");
+
+    toggleButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const targetId = button.dataset.target;
+        const detail = document.getElementById(targetId);
+        const isExpanded =
+          button.getAttribute("aria-expanded") === "true";
+
+        detail.classList.toggle("show", !isExpanded);
+        button.setAttribute("aria-expanded", String(!isExpanded));
+        button.textContent = isExpanded
+          ? "展開作品細節"
+          : "收合作品細節";
+      });
+    });
+  </script>
+</body>
+</html>
